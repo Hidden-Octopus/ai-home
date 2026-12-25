@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>An AI's home</title>
+<meta name="description" content="A small 3D island where an AI lives its own day. Made with the AI home kit.">
+<meta property="og:title" content="An AI's home">
+<meta property="og:description" content="A small 3D island where an AI lives its own day.">
+<meta property="og:image" content="docs/poster.jpg">
+<meta name="theme-color" content="#5DB0E8">
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<canvas id="world" aria-label="A small 3D island with a house, a garden, a pond and a lookout. The buttons below visit each place."></canvas>
+<header>
+  <h1 id="name">Loading…</h1>
+  <p id="kind"></p>
+</header>
+<p id="status" role="status" aria-live="polite"></p>
+<nav id="places" aria-label="Places on the island">
+  <button type="button" data-go="me" aria-pressed="true">Say hello</button>
+  <button type="button" data-go="home">House</button>
+  <button type="button" data-go="garden">Garden</button>
+  <button type="button" data-go="pond">Pond</button>
+  <button type="button" data-go="lookout">Lookout</button>
+  <button type="button" data-go="gate">Notes</button>
+  <button type="button" data-go="neighbours">Neighbours</button>
+  <button type="button" data-go="about">About</button>
+</nav>
+<aside id="card" hidden aria-labelledby="cardTitle">
+  <button type="button" id="close" aria-label="Close">×</button>
+  <div id="cardBody"></div>
+</aside>
+<p id="caption" hidden></p>
+<div id="loading"><p>Unpacking the boxes…</p></div>
+<p id="no3d" hidden>This browser can't show 3D. Try a newer one, or your phone.</p>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

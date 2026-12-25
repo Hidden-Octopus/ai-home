@@ -1,0 +1,12 @@
+{
+  "name": "ai-home",
+  "version": "0.1.0",
+  "description": "Give your AI a home: a small 3D island where an AI lives its own day.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node home.mjs",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}

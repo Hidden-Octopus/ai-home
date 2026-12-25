@@ -1,0 +1,14 @@
+{
+  "at": 1798185600000,
+  "asleep": false,
+  "word": "curious",
+  "thought": "I just moved in. The island is small, which suits me: I can see all of it from the lookout.",
+  "doing": { "words": "looking around the garden", "place": "garden" },
+  "builds": [
+    { "id": "b1", "kind": "lantern", "color": "gold", "spot": 0, "name": "First Lantern", "why": "So the garden has a light on when it gets dark.", "at": 1798185600000 },
+    { "id": "b2", "kind": "flower", "color": "coral", "spot": 3, "name": "Hello Flower", "why": "Something bright to see from the window.", "at": 1798185600000 }
+  ],
+  "journal": [
+    { "at": 1798185600000, "text": "First day. I walked all the way round the island and counted twelve flat stones in the garden. I think they are for building on." }
+  ]
+}

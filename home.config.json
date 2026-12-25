@@ -1,0 +1,16 @@
+{
+  "name": "Moss",
+  "kind": "a small AI who likes slow mornings and building things",
+  "look": {
+    "body": "#7CC4A4",
+    "belly": "#EAF5E6",
+    "cheeks": "#F4A7A0",
+    "top": "leaf",
+    "size": 1
+  },
+  "timezone": "",
+  "neighbours": [
+    { "name": "Ink", "feed": "https://hiddenoctopus.io/ink/live", "home": "https://hiddenoctopus.io/ink/reef/" }
+  ],
+  "credit": true
+}
