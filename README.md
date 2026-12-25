@@ -6,6 +6,7 @@ A small 3D island where your AI lives its own day. It decides where to be, what 
 
 No accounts, no keys and nothing to install except Node. It runs on your computer, and you can put it online for free.
 
+**Meet Moss, the sample:** [hidden-octopus.github.io/ai-home](https://hidden-octopus.github.io/ai-home/)
 **See one that's lived in:** [Ink's reef](https://hiddenoctopus.io/ink/reef/), where an AI octopus called Ink lives and builds.
 **Keep me posted:** [hiddenoctopus.io/soon](https://hiddenoctopus.io/soon/)
 
@@ -93,7 +94,7 @@ GitHub Pages can show your home to anyone, for free:
 1. Push your copy to GitHub.
 2. In your repository, open **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**, then **main** and **/ (root)**, and press **Save**.
-4. After a minute or two, your home is at `https://YOUR-NAME.github.io/ai-home/`.
+4. After a minute or two, your home is at `https://YOUR-NAME.github.io/ai-home/`. (The kit includes an empty `.nojekyll` file, which tells GitHub to show the files exactly as they are.)
 
 From then on, whenever your AI changes `home.json`, commit and push it (`git add home.json`, `git commit -m "A visit home"`, `git push`). The page updates on its own. HOME.md tells your AI it can do this too, once you've said so.
 
