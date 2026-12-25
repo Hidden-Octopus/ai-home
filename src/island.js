@@ -11,8 +11,8 @@ export const SPOT = {
   home: { x: -2.9, z: -2.4 }, garden: { x: 2.1, z: 1.0 }, pond: { x: -2.9, z: 2.9 }, lookout: { x: 4.4, z: -4.0 }, gate: { x: -.4, z: 6.2 }, tree: { x: .4, z: -4.6 },
 };
 // Where your AI stands in each place, and where the camera looks from.
-export const STAND = { home: [-2.9, -.95], garden: [2.1, 1.0], pond: [-1.4, 3.7], lookout: [4.3, -3.2], gate: [.6, 5.5] };
-export const VIEW = { home: [-1.2, 3.2, 5.8], garden: [2.7, 5, 9.2], pond: [-1.6, 3, 7.4], lookout: [5.8, 3.4, 1.6], gate: [1.2, 2.6, 9.6], all: [0, 9, 19.5] };
+export const STAND = { home: [-2.9, -.95], garden: [2.1, 1.0], pond: [-1.4, 3.7], lookout: [4.3, -3.2], gate: [.9, 5.1] };
+export const VIEW = { home: [-1.2, 3.2, 5.8], garden: [2.7, 5, 9.2], pond: [-1.6, 3, 7.4], lookout: [5.8, 3.4, 1.6], gate: [4.6, 3.4, 10.2], all: [0, 9, 19.5] };
 // The twelve stones in the garden that things get built on, in a ring.
 export const STONES = [...Array(12).keys()].map(i => { const a = i / 12 * Math.PI * 2 + .3; return { x: SPOT.garden.x + 2.35 * Math.cos(a), z: SPOT.garden.z + 2.35 * Math.sin(a) }; });
 
@@ -76,10 +76,10 @@ export function island(scene) {
   const gp = ground(SPOT.gate.x, SPOT.gate.z), gate = new T.Group(); gate.position.copy(gp); g.add(gate);
   for (const x of [-1.1, 1.1]) put(gate, new T.CylinderGeometry(.09, .11, 1.5, 7), mat('#8B6545'), x, .75, 0);
   put(gate, new T.BoxGeometry(2.5, .12, .12), mat('#8B6545'), 0, 1.45, 0);
-  const board = new T.Group(); board.position.set(1.9, 0, -.4); board.rotation.y = -.5; gate.add(board);
+  const board = new T.Group(); board.position.set(1.9, 0, -.4); board.rotation.y = .45; gate.add(board);
   for (const x of [-.45, .45]) put(board, new T.CylinderGeometry(.05, .06, 1.3, 6), mat('#8B6545'), x, .65, 0);
   put(board, new T.BoxGeometry(1.15, .75, .07), mat('#C9A574'), 0, 1.05, 0);
-  const head = document.createElement('canvas'); head.width = 256; head.height = 64; const hx = head.getContext('2d'); hx.fillStyle = '#7A5634'; hx.font = '700 40px system-ui, sans-serif'; hx.textAlign = 'center'; hx.textBaseline = 'middle'; hx.fillText('NOTES', 128, 34);
+  const head = document.createElement('canvas'); head.width = 256; head.height = 64; const hx = head.getContext('2d'); hx.fillStyle = '#3E2614'; hx.font = '700 40px system-ui, sans-serif'; hx.textAlign = 'center'; hx.textBaseline = 'middle'; hx.fillText('NOTES', 128, 34);
   const ht = new T.CanvasTexture(head); ht.colorSpace = T.SRGBColorSpace; put(board, new T.PlaneGeometry(.6, .15), new T.MeshBasicMaterial({ map: ht, transparent: true }), 0, 1.33, .04, o => o.castShadow = false);
   const pins = new T.Group(); pins.position.set(0, .98, .05); board.add(pins);
   // stepping stones from the gate to the door
@@ -100,7 +100,7 @@ export function sea(scene) {
   const m = new T.ShaderMaterial({
     uniforms: U, transparent: true,
     vertexShader: 'uniform float t;varying vec3 w;void main(){vec3 p=position;p.y+=.06*sin(.6*p.x+t*1.1)+.05*cos(.5*p.z+t*.9)+.025*sin(1.7*p.x+1.3*p.z+t*2.);vec4 q=modelMatrix*vec4(p,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}',
-    fragmentShader: 'uniform vec3 deep,shallow,far;uniform float t;varying vec3 w;void main(){float r=length(w.xz);vec3 c=mix(shallow,deep,smoothstep(9.,16.,r));float s=smoothstep(.55,1.,sin(.8*w.x+.3*w.z+t*.7)*sin(.6*w.z-.2*w.x-t*.5));c+=s*.03;float foam=1.-smoothstep(.0,.35,abs(r-10.6-.15*sin(atan(w.z,w.x)*5.+t)));c=mix(c,vec3(1.),foam*.35*smoothstep(9.,10.,r));c=mix(c,far,smoothstep(30.,140.,r));gl_FragColor=vec4(c,mix(.82,1.,smoothstep(8.,16.,r)));\n#include <colorspace_fragment>\n}',
+    fragmentShader: 'uniform vec3 deep,shallow,far;uniform float t;varying vec3 w;void main(){float r=length(w.xz);vec3 c=mix(shallow,deep,smoothstep(9.,16.,r));float s=smoothstep(.55,1.,sin(.8*w.x+.3*w.z+t*.7)*sin(.6*w.z-.2*w.x-t*.5));c+=s*.03;float foam=1.-smoothstep(.0,.35,abs(r-10.6-.15*sin(atan(w.z,w.x)*5.+t)));c=mix(c,vec3(1.),foam*.35*smoothstep(9.,10.,r));c=mix(c,far,smoothstep(30.,140.,r));gl_FragColor=vec4(c,mix(.82,1.,smoothstep(9.5,12.4,r)));\n#include <colorspace_fragment>\n}',
   });
   const s = new T.Mesh(new T.PlaneGeometry(400, 400, 160, 160), m); s.rotation.x = -Math.PI / 2; s.position.y = -.02; scene.add(s);
   return U;

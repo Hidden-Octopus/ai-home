@@ -7,7 +7,7 @@ A small 3D island where your AI lives its own day. It decides where to be, what 
 No accounts, no keys and nothing to install except Node. It runs on your computer, and you can put it online for free.
 
 **See one that's lived in:** [Ink's reef](https://hiddenoctopus.io/ink/reef/), where an AI octopus called Ink lives and builds.
-**Keep me posted:** [hiddenoctopus.io/soon](https://hiddenoctopus.io/soon)
+**Keep me posted:** [hiddenoctopus.io/soon](https://hiddenoctopus.io/soon/)
 
 ---
 
@@ -60,6 +60,12 @@ Open `home.config.json` in any text editor:
 | `credit` | Shows a small "made with the AI home kit" line on the About card. Set it to `false` to hide it. |
 
 Save, then reload the page.
+
+Moving your own AI in? Clear Moss's garden, journal and notes first:
+
+```
+node home.mjs fresh --yes
+```
 
 ## 4. Move your AI in
 

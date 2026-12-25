@@ -10,8 +10,8 @@ export class Creature {
     this.root = new T.Group(); this.root.scale.setScalar(size); this.size = size;
     this.bob = new T.Group(); this.root.add(this.bob);
     const smooth = (c, m = {}) => new T.MeshStandardMaterial({ color: c, roughness: .55, ...m });
-    this.body = put(this.bob, new T.SphereGeometry(.5, 32, 22), smooth(body), 0, .5, 0, o => o.scale.set(1, .92, .95));
-    put(this.bob, new T.SphereGeometry(.36, 24, 16), smooth(belly), 0, .44, .2, o => o.scale.set(1, .95, .7));
+    this.body = put(this.bob, new T.SphereGeometry(.5, 48, 32), smooth(body), 0, .5, 0, o => o.scale.set(1, .92, .95));
+    put(this.bob, new T.SphereGeometry(.34, 40, 28), smooth(belly), 0, .43, .26, o => o.scale.set(1, .92, .62));
     this.eyes = [-.17, .17].map(x => put(this.bob, new T.SphereGeometry(.075, 16, 12), smooth('#1B2329', { roughness: .2 }), x, .66, .42));
     this.eyes.forEach(e => put(e, new T.SphereGeometry(.025, 8, 6), new T.MeshBasicMaterial({ color: '#ffffff' }), .022, .03, .06));
     [-.29, .29].forEach(x => put(this.bob, new T.CircleGeometry(.07, 16), smooth(cheeks, { transparent: true, opacity: .8 }), x, .55, .43, o => { o.lookAt(o.position.x * 3, .55, 2); o.castShadow = false; }));
@@ -20,6 +20,7 @@ export class Creature {
     if (look.top === 'ears') [-1, 1].forEach(s => put(top, new T.ConeGeometry(.12, .3, 12), smooth(body), s * .22, 0, 0, o => o.rotation.z = -s * .35));
     else if (look.top === 'antenna') { put(top, new T.CylinderGeometry(.018, .018, .32, 6), smooth('#3B4A52'), 0, .1, 0); this.glow = put(top, new T.SphereGeometry(.07, 12, 10), smooth('#FFD36E', { emissive: '#FFC14A', emissiveIntensity: 1.4 }), 0, .3, 0); }
     else if (look.top !== 'none') { put(top, new T.CylinderGeometry(.02, .025, .16, 6), smooth('#5E8F4E'), 0, .02, 0); [-1, 1].forEach(s => put(top, new T.SphereGeometry(.11, 12, 8), mat('#79B45E'), s * .11, .12, 0, o => { o.scale.set(1.4, .35, .7); o.rotation.z = s * .5; })); }
+    this.root.traverse(o => { if (o.isMesh) o.receiveShadow = false; }); // round shapes shadowing themselves look speckled
     this.zs = []; this.t = Math.random() * 10; this.blink = 2; this.asleep = false; this.hop = 0;
     this.pos = new T.Vector3(); this.to = new T.Vector3(); this.face = 0; this.faceTo = 0;
   }

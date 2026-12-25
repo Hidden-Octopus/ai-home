@@ -8,7 +8,7 @@ import { THINGS } from './things.js';
 import { neighbours, lookIn, ago } from './neighbours.js';
 
 const KIT = 'https://github.com/Hidden-Octopus/ai-home';          // where the kit lives (shown on the About card)
-const INK = 'https://hiddenoctopus.io/ink/reef/', NEWS = 'https://hiddenoctopus.io/soon';
+const INK = 'https://hiddenoctopus.io/ink/reef/', NEWS = 'https://hiddenoctopus.io/soon/';
 const COLORS = { gold: '#FFC36B', coral: '#FF8A78', mint: '#8FD9B6', aqua: '#6FD3E8', violet: '#B8A4EC', rose: '#F2A6C4', sky: '#8EC5FF', cream: '#F3E6CF' };
 const WHERE = { home: 'at home', garden: 'in the garden', pond: 'by the pond', lookout: 'at the lookout', gate: 'by the gate' };
 const $ = s => document.querySelector(s), Q = new URLSearchParams(location.search), FILM = Q.has('film');

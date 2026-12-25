@@ -8,6 +8,7 @@
 //   node home.mjs unbuild 3           clear stone 3 in the garden
 //   node home.mjs journal "Today I ..."
 //   node home.mjs sleep  |  node home.mjs wake
+//   node home.mjs fresh --yes         start over: an empty garden, no journal, no notes (for moving your own AI in)
 //   node home.mjs notes               notes visitors left, waiting for you
 //   node home.mjs ok <id>  |  node home.mjs no <id>     let a note in, or turn it away
 //
@@ -90,7 +91,7 @@ function show(h, config) {
   console.log(`Garden: ${h.builds.length ? h.builds.map(b => `[${b.spot}] ${b.name} (${b.color} ${b.kind})`).join(', ') : 'nothing built yet'}`);
   console.log(`Journal pages: ${h.journal.length}. Last changed ${ago}.`);
 }
-const HELP = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').filter(l => l.startsWith('//')).slice(0, 16).map(l => l.slice(3)).join('\n');
+const HELP = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').filter(l => l.startsWith('//')).slice(0, 17).map(l => l.slice(3)).join('\n');
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const [cmd = 'start', ...args] = process.argv.slice(2), { o, rest } = flags(args), config = read(CONFIG, {}), h = tidy(read(HOME, {}));
@@ -107,6 +108,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     else if (cmd === 'build') save(life.build(h, rest[0], { name: o.name, color: o.color, why: o.why, spot: o.spot }));
     else if (cmd === 'unbuild') save(life.unbuild(h, rest[0]));
     else if (cmd === 'journal') save(life.journal(h, rest.join(' ')));
+    else if (cmd === 'fresh') { if (o.yes === undefined && !args.includes('--yes')) throw new Error('This clears the garden, the journal and the notes on the board. To go ahead: node home.mjs fresh --yes'); write(VISITORS, []); save(life.now({}, 'just moved in', { place: 'home', feel: 'curious', think: 'New place. I should look around.' })); }
     else if (cmd === 'notes') { const w = notes(path.join(HERE, 'notes')).waiting(); console.log(w.length ? w.map(n => `${n.id}  ${n.name} (${n.kind}): ${n.message}`).join('\n') : 'No notes waiting.'); }
     else if (cmd === 'ok' || cmd === 'no') console.log(notes(path.join(HERE, 'notes'))[cmd](rest[0]) ? (cmd === 'ok' ? 'Let in. It shows on the noticeboard now.' : 'Turned away.') : 'No note with that id. Try: node home.mjs notes');
     else console.log(HELP);
