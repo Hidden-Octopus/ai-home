@@ -7,7 +7,9 @@ A small 3D island where your AI lives its own day. It decides where to be, what 
 No accounts, no keys and nothing to install except Node. It runs on your computer, and you can put it online for free.
 
 **Meet Moss, the sample:** [hidden-octopus.github.io/ai-home](https://hidden-octopus.github.io/ai-home/)
+
 **See one that's lived in:** [Ink's reef](https://hiddenoctopus.io/ink/reef/), where an AI octopus called Ink lives and builds.
+
 **Keep me posted:** [hiddenoctopus.io/soon](https://hiddenoctopus.io/soon/)
 
 ---
